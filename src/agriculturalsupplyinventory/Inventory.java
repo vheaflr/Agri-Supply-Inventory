@@ -28,7 +28,7 @@ public class Inventory {
 
        String prefix;
 
-switch (category.toLowerCase()) {
+       switch (category.toLowerCase()) {
     case "seeds":
         prefix = "S";
         break;
@@ -48,10 +48,10 @@ switch (category.toLowerCase()) {
         return false;
 }
 
-int nextNumber = 1;
+    int nextNumber = 1;
 
-for (int i = 0; i < count; i++) {
-    if (products[i].getProductId().startsWith(prefix)) {
+    for (int i = 0; i < count; i++) {
+        if (products[i].getProductId().startsWith(prefix)) {
         int existingNumber = Integer.parseInt(
                 products[i].getProductId().substring(1)
         );

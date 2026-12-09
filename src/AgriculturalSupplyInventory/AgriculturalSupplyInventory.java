@@ -292,10 +292,10 @@ public class AgriculturalSupplyInventory extends JFrame {
 }
     public static void main(String[] args) {
 
-        SwingUtilities.invokeLater(() -> {
-            new AgriculturalSupplyInventory().setVisible(true);
-        });
-    }
+    SwingUtilities.invokeLater(() -> {
+        new LoginFrame().setVisible(true);
+    });
+}
     private void deleteSelectedProduct() {
 
     int selectedRow = inventoryTable.getSelectedRow();
