@@ -114,38 +114,58 @@ public class LoginFrame extends javax.swing.JFrame {
 
     private void loginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginButtonActionPerformed
 
-    String username = usernameField.getText().trim();
+     String username = usernameField.getText().trim();
     char[] password = passwordField.getPassword();
 
-    try {
-        UserManager manager = new UserManager();
+    UserManager manager = new UserManager();
 
+    try {
+
+        if (username.isEmpty() || password.length == 0) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Please enter your username and password!");
+
+            return;
+        }
+
+        // Check if account exists
+        if (!manager.accountExists(username)) {
+
+            JOptionPane.showMessageDialog(this,
+                    "No account found. Please sign up first!");
+
+            return;
+        }
+
+        // Check password
         if (manager.login(username, password)) {
 
             JOptionPane.showMessageDialog(this,
                     "Login Successful!");
 
-            // Open your actual inventory JFrame
-            AgriSupplyInventory_JFrame inventoryFrame =
+            AgriSupplyInventory_JFrame inventory =
                     new AgriSupplyInventory_JFrame();
 
-            inventoryFrame.setVisible(true);
+            inventory.setVisible(true);
 
-            // Close the Login JFrame
             this.dispose();
 
         } else {
+
             JOptionPane.showMessageDialog(this,
-                    "Invalid username or password!");
+                    "Incorrect password. Please try again!");
+
         }
 
-    } catch (Exception ex) {
+    } catch (Exception e) {
+
         JOptionPane.showMessageDialog(this,
-                "Login Error: " + ex.getMessage());
+                "Login Error: " + e.getMessage());
+
     } finally {
         java.util.Arrays.fill(password, '\0');
     }
-
     }//GEN-LAST:event_loginButtonActionPerformed
 
     private void signupButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signupButtonActionPerformed

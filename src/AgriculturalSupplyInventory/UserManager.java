@@ -110,5 +110,24 @@ public class UserManager {
         } finally {
             spec.clearPassword();
         }
+        
     }
+    public boolean accountExists(String username) throws IOException {
+
+    if (!Files.exists(FILE)) {
+        return false;
+    }
+
+    for (String line : Files.readAllLines(FILE)) {
+
+        String[] parts = line.split("\t");
+
+        if (parts.length == 3 && parts[0].equals(username)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+    
 }
